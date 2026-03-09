@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Beginnings Bakery - Artisan Breads & Pastries</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;500;600;700&family=Satisfy&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crust: #8b5a3c;
+            --wheat: #c49a6c;
+            --butter: #f4d58d;
+            --cream: #fff8e7;
+            --sugar: #ffd5cd;
+            --berry: #c44569;
+            --chocolate: #5d4037;
+            --vanilla: #fdfbf7;
+            --caramel: #d4a574;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--vanilla);
+            color: var(--chocolate);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Decorative background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(244, 213, 141, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 213, 205, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(253, 251, 247, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(139, 90, 60, 0.1);
+            border-bottom: 3px solid var(--butter);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            color: var(--crust);
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--chocolate);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--berry);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--berry);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-order {
+            background: linear-gradient(135deg, var(--berry), #e85d75);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(196, 69, 105, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(196, 69, 105, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 90px;
+            background: linear-gradient(135deg, rgba(139, 90, 60, 0.05), rgba(244, 213, 141, 0.1));
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🥐🍞🥖🧁🍰';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--crust);
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .hero-text .highlight {
+            color: var(--berry);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-text .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: var(--butter);
+            opacity: 0.5;
+            z-index: -1;
+            transform: rotate(-1deg);
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--chocolate);
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+            animation: fadeInLeft 1s ease-out 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInLeft 1s ease-out 0.4s backwards;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--berry), #e85d75);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 25px rgba(196, 69, 105, 0.3);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(196, 69, 105, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--crust);
+            padding: 1.2rem 2.5rem;
+            border: 3px solid var(--crust);
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            background: var(--crust);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            animation: fadeInRight 1s ease-out 0.3s backwards;
+        }
+
+        .hero-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(139, 90, 60, 0.15);
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 3px solid var(--butter);
+        }
+
+        .hero-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 50px rgba(139, 90, 60, 0.2);
+        }
+
+        .hero-card-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-card h3 {
+            font-family: 'Satisfy', cursive;
+            font-size: 1.8rem;
+            color: var(--berry);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-card p {
+            color: var(--chocolate);
+            font-size: 0.95rem;
+        }
+
+        /* Special Banner */
+        .special-banner {
+            background: linear-gradient(135deg, var(--berry), #e85d75);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-banner::before {
+            content: '✨';
+            position: absolute;
+            left: 10%;
+            font-size: 2rem;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        .special-banner::after {
+            content: '✨';
+            position: absolute;
+            right: 10%;
+            font-size: 2rem;
+            animation: twinkle 2s ease-in-out infinite 1s;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-family: 'Satisfy', cursive;
+            font-size: 1.5rem;
+            color: var(--berry);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            color: var(--crust);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--chocolate);
+            font-weight: 500;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Menu Grid */
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.75rem 2rem;
+            border: 2px solid var(--wheat);
+            background: transparent;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--chocolate);
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--wheat);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(139, 90, 60, 0.1);
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(139, 90, 60, 0.2);
+            border-color: var(--butter);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--wheat), var(--butter));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent);
+        }
+
+        .menu-item-content {
+            padding: 2rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item-name {
+            font-size: 1.5rem;
+            color: var(--crust);
+            font-weight: 700;
+        }
+
+        .menu-item-price {
+            font-size: 1.5rem;
+            color: var(--berry);
+            font-weight: 700;
+            font-family: 'Satisfy', cursive;
+        }
+
+        .menu-item-desc {
+            color: var(--chocolate);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-item-footer {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-add-cart {
+            flex: 1;
+            padding: 0.75rem;
+            background: var(--berry);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-add-cart:hover {
+            background: #e85d75;
+            transform: scale(1.05);
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--wheat), var(--butter));
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 10px 30px rgba(139, 90, 60, 0.15);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(139, 90, 60, 0.25);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(139, 90, 60, 0.95), rgba(196, 69, 105, 0.95));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-title {
+            font-family: 'Satisfy', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-desc {
+            font-size: 1rem;
+        }
+
+        /* Reviews */
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(139, 90, 60, 0.1);
+            position: relative;
+            border: 3px solid var(--sugar);
+        }
+
+        .review-quote {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            font-size: 5rem;
+            color: var(--butter);
+            font-family: serif;
+            opacity: 0.5;
+        }
+
+        .review-stars {
+            color: var(--caramel);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-text {
+            color: var(--chocolate);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .review-avatar {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--wheat), var(--caramel));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .review-info h4 {
+            font-size: 1.2rem;
+            color: var(--crust);
+            margin-bottom: 0.2rem;
+        }
+
+        .review-info p {
+            font-size: 0.95rem;
+            color: var(--wheat);
+        }
+
+        /* Team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(139, 90, 60, 0.1);
+            transition: all 0.4s ease;
+            border: 3px solid var(--butter);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(139, 90, 60, 0.2);
+            border-color: var(--berry);
+        }
+
+        .team-photo {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--wheat), var(--butter));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+        }
+
+        .team-photo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.3), transparent);
+        }
+
+        .team-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .team-name {
+            font-family: 'Satisfy', cursive;
+            font-size: 1.8rem;
+            color: var(--crust);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: var(--berry);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: var(--chocolate);
+            line-height: 1.7;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(139, 90, 60, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-card:hover {
+            transform: translateX(10px);
+            border-color: var(--butter);
+            box-shadow: 0 8px 30px rgba(139, 90, 60, 0.15);
+        }
+
+        .contact-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--wheat), var(--caramel));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            font-size: 1.2rem;
+            color: var(--crust);
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .contact-details p {
+            color: var(--chocolate);
+            font-size: 1.05rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--crust);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: white;
+            border: 3px solid var(--butter);
+            border-radius: 15px;
+            color: var(--chocolate);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--berry);
+            box-shadow: 0 0 0 4px rgba(196, 69, 105, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(139, 90, 60, 0.08);
+            border: 2px solid var(--butter);
+        }
+
+        .faq-question {
+            padding: 1.8rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--crust);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--cream);
+        }
+
+        .faq-answer {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            color: var(--chocolate);
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 2rem 1.8rem;
+            max-height: 500px;
+        }
+
+        .faq-toggle {
+            width: 35px;
+            height: 35px;
+            background: var(--butter);
+            color: var(--crust);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+            background: var(--berry);
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(93, 64, 55, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--vanilla);
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 4px solid var(--butter);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--berry);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+            background: var(--crust);
+        }
+
+        .modal-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: var(--crust);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--crust);
+            color: var(--cream);
+            padding: 4rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--butter), var(--berry), var(--butter));
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Satisfy', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--butter);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--cream);
+            line-height: 2;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+            opacity: 0.9;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            transform: translateX(5px);
+            color: var(--butter);
+        }
+
+        .footer-logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--butter);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(244, 213, 141, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            color: var(--butter);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--butter);
+            color: var(--crust);
+            transform: translateY(-5px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Quicksand', sans-serif;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .newsletter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--berry);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: #e85d75;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(244, 213, 141, 0.2);
+            color: var(--cream);
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content,
+            .contact-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-image {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🥐</span>
+                Sweet Beginnings
+            </div>
+            <ul class="nav-links">
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#team">Our Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="tel:1300-BAKERY" class="btn-order">
+                    <span>📞</span>
+                    1300 BAKERY
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Special Offer Banner -->
+    <div class="special-banner">
+        🎉 Grand Opening Special: 20% OFF All Custom Cakes This Week! 🎂
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Freshly Baked
+                    <span class="highlight">Every Morning</span>
+                </h1>
+                <p>Artisan breads, decadent pastries, and custom cakes made with love in Adelaide since 2015</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="openModal('order')">Order Online</button>
+                    <button class="btn-secondary" onclick="openModal('custom')">Custom Cakes</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <div class="hero-card-icon">🍞</div>
+                    <h3>Fresh Daily</h3>
+                    <p>Baked fresh every morning at 5 AM</p>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-icon">🌾</div>
+                    <h3>Quality Ingredients</h3>
+                    <p>100% natural, locally sourced</p>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-icon">🎂</div>
+                    <h3>Custom Orders</h3>
+                    <p>Personalized cakes & catering</p>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-icon">⭐</div>
+                    <h3>Award Winning</h3>
+                    <p>Best Bakery Adelaide 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="section-header">
+            <span class="section-tag">Delicious Treats</span>
+            <h2 class="section-title">Our Menu</h2>
+            <p class="section-subtitle">Handcrafted with premium ingredients and lots of love</p>
+        </div>
+        
+        <div class="menu-categories">
+            <button class="category-btn active">All Items</button>
+            <button class="category-btn">Breads</button>
+            <button class="category-btn">Pastries</button>
+            <button class="category-btn">Cakes</button>
+            <button class="category-btn">Desserts</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-item-image">🥖</div>
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Sourdough Loaf</h3>
+                        <span class="menu-item-price">$7.50</span>
+                    </div>
+                    <p class="menu-item-desc">Traditional sourdough with a crispy crust and soft, tangy interior. 24-hour fermentation.</p>
+                    <div class="menu-item-footer">
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-image">🥐</div>
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Butter Croissant</h3>
+                        <span class="menu-item-price">$5.50</span>
+                    </div>
+                    <p class="menu-item-desc">Flaky, buttery layers made with premium French butter. Baked fresh daily.</p>
+                    <div class="menu-item-footer">
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-image">🍰</div>
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Red Velvet Cake</h3>
+                        <span class="menu-item-price">$45</span>
+                    </div>
+                    <p class="menu-item-desc">Moist red velvet layers with cream cheese frosting. Available whole or by slice.</p>
+                    <div class="menu-item-footer">
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-image">🧁</div>
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Vanilla Cupcakes</h3>
+                        <span class="menu-item-price">$4.50</span>
+                    </div>
+                    <p class="menu-item-desc">Light and fluffy vanilla cupcakes with buttercream frosting. Available in 6-pack.</p>
+                    <div class="menu-item-footer">
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-image">🥧</div>
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Apple Pie</h3>
+                        <span class="menu-item-price">$28</span>
+                    </div>
+                    <p class="menu-item-desc">Classic apple pie with cinnamon and flaky pastry crust. Serves 8-10 people.</p>
+                    <div class="menu-item-footer">
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-image">🍪</div>
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Chocolate Chip Cookies</h3>
+                        <span class="menu-item-price">$15</span>
+                    </div>
+                    <p class="menu-item-desc">Chewy cookies loaded with premium chocolate chips. Box of 12.</p>
+                    <div class="menu-item-footer">
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" style="background: var(--cream); margin: 0; max-width: 100%; padding: 6rem 2rem;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div class="section-header">
+                <span class="section-tag">Our Creations</span>
+                <h2 class="section-title">Gallery</h2>
+                <p class="section-subtitle">A glimpse of our daily baking magic</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    🍰
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Wedding Cakes</h3>
+                        <p class="gallery-desc">Custom designed for your special day</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    🥖
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Artisan Breads</h3>
+                        <p class="gallery-desc">Hand-shaped daily</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    🥐
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">French Pastries</h3>
+                        <p class="gallery-desc">Buttery perfection</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    🧁
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Cupcake Selection</h3>
+                        <p class="gallery-desc">Flavors for every taste</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    🍩
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Fresh Donuts</h3>
+                        <p class="gallery-desc">Made fresh daily</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    🎂
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Birthday Cakes</h3>
+                        <p class="gallery-desc">Make celebrations sweeter</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+        <div class="section-header">
+            <span class="section-tag">Happy Customers</span>
+            <h2 class="section-title">What People Say</h2>
+            <p class="section-subtitle">Real reviews from our lovely customers</p>
+        </div>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="review-quote">"</div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">The best bakery in Adelaide! Their sourdough is absolutely divine and the croissants are just like Paris. The staff are so friendly and passionate about what they do. Highly recommend!</p>
+                <div class="review-author">
+                    <div class="review-avatar">JW</div>
+                    <div class="review-info">
+                        <h4>Jennifer Walsh</h4>
+                        <p>Regular Customer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-quote">"</div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">They made our wedding cake and it was absolutely stunning! Not only beautiful but delicious too. Everyone at the reception was asking where we got it from. Thank you Sweet Beginnings!</p>
+                <div class="review-author">
+                    <div class="review-avatar">SM</div>
+                    <div class="review-info">
+                        <h4>Sarah & Mark</h4>
+                        <p>Wedding Cake</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-quote">"</div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">I've tried every bakery in town and this is hands down the best. The quality is unmatched and you can taste the love in every bite. My Saturday morning ritual!</p>
+                <div class="review-author">
+                    <div class="review-avatar">DL</div>
+                    <div class="review-info">
+                        <h4>David Lee</h4>
+                        <p>Coffee & Pastries Fan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" style="background: var(--cream); margin: 0; max-width: 100%; padding: 6rem 2rem;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div class="section-header">
+                <span class="section-tag">The Bakers</span>
+                <h2 class="section-title">Meet Our Team</h2>
+                <p class="section-subtitle">Passionate bakers creating magic daily</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-photo">👨‍🍳</div>
+                    <div class="team-info">
+                        <h3 class="team-name">Marcus Chen</h3>
+                        <div class="team-role">Head Baker & Owner</div>
+                        <p class="team-bio">Trained in France, Marcus brings 15 years of artisan baking expertise. His passion is creating perfect sourdough.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">👩‍🍳</div>
+                    <div class="team-info">
+                        <h3 class="team-name">Sophie Martinez</h3>
+                        <div class="team-role">Pastry Chef</div>
+                        <p class="team-bio">Award-winning pastry chef specializing in French viennoiserie and custom celebration cakes.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">👨‍🍳</div>
+                    <div class="team-info">
+                        <h3 class="team-name">Alex Thompson</h3>
+                        <div class="team-role">Cake Decorator</div>
+                        <p class="team-bio">Creative artist who transforms cakes into edible masterpieces. Specializes in wedding and event cakes.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">👩‍💼</div>
+                    <div class="team-info">
+                        <h3 class="team-name">Emma Wilson</h3>
+                        <div class="team-role">Store Manager</div>
+                        <p class="team-bio">The friendly face you'll see every morning! Ensures every customer leaves with a smile and delicious treats.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="section-header">
+            <span class="section-tag">Questions?</span>
+            <h2 class="section-title">FAQ</h2>
+            <p class="section-subtitle">Everything you need to know</p>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What are your opening hours?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We're open Monday to Saturday from 6:00 AM to 6:00 PM, and Sunday from 7:00 AM to 3:00 PM. Fresh bread comes out of the oven at 6:30 AM daily!
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Do you take custom cake orders?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! We specialize in custom cakes for weddings, birthdays, and special events. Please order at least 2 weeks in advance for custom designs. Contact us to schedule a tasting!
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Do you offer gluten-free or vegan options?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! We have a selection of gluten-free breads and vegan pastries available daily. We can also create custom gluten-free or vegan cakes with advance notice.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Can I place orders for pickup or delivery?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! You can order online for pickup, or we offer local delivery within 10km for orders over $30. Same-day pickup is available for most items if ordered before 2 PM.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Do you cater for events?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Definitely! We provide catering for corporate events, parties, and weddings. Our platters include pastries, sandwiches, desserts, and more. Contact us for a custom quote.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: var(--cream); margin: 0; max-width: 100%; padding: 6rem 2rem;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div class="section-header">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Visit Us</h2>
+                <p class="section-subtitle">Come say hello and smell the fresh baked goodness!</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>1300 BAKERY</p>
+                            <p>(08) 8123 4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>hello@sweetbeginnings.com.au</p>
+                            <p>orders@sweetbeginnings.com.au</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h3>Location</h3>
+                            <p>89 Baker Street</p>
+                            <p>Adelaide SA 5000</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-details">
+                            <h3>Hours</h3>
+                            <p>Mon-Sat: 6AM - 6PM</p>
+                            <p>Sun: 7AM - 3PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Inquiry Type</label>
+                            <select class="form-select">
+                                <option>Custom Cake Order</option>
+                                <option>Catering Request</option>
+                                <option>General Question</option>
+                                <option>Feedback</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-textarea" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">🥐 Sweet Beginnings</div>
+                <p>Artisan bakery serving Adelaide with love since 2015. Fresh bread, delicious pastries, and custom cakes baked daily.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📌</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#team">Our Team</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="#">Breads</a>
+                <a href="#">Pastries</a>
+                <a href="#">Cakes</a>
+                <a href="#">Desserts</a>
+                <a href="#">Catering</a>
+                <a href="#">Gift Boxes</a>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Get weekly specials and baking tips!</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thanks for subscribing! 🥐');">
+                    <input type="email" class="newsletter-input" placeholder="Your email" required>
+                    <button type="submit" class="newsletter-btn">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Sweet Beginnings Bakery. All rights reserved. | ABN: 12 345 678 910</p>
+        </div>
+    </footer>
+
+    <!-- Online Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2 class="modal-title">Online Order</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Order Type</label>
+                    <select class="form-select" required>
+                        <option value="">Select option</option>
+                        <option>Pickup</option>
+                        <option>Delivery (within 10km)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Pickup/Delivery Date</label>
+                    <input type="date" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Pickup/Delivery Time</label>
+                    <select class="form-select" required>
+                        <option value="">Select time</option>
+                        <option>6:00 AM - 8:00 AM</option>
+                        <option>8:00 AM - 10:00 AM</option>
+                        <option>10:00 AM - 12:00 PM</option>
+                        <option>12:00 PM - 2:00 PM</option>
+                        <option>2:00 PM - 4:00 PM</option>
+                        <option>4:00 PM - 6:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Items & Quantities</label>
+                    <textarea class="form-textarea" rows="4" placeholder="e.g., 2x Sourdough Loaf, 6x Croissants..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Cake Modal -->
+    <div class="modal" id="customModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2 class="modal-title">Custom Cake Order</h2>
+            <form id="customForm">
+                <div class="form-group">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contact Number</label>
+                    <input type="tel" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Occasion</label>
+                    <select class="form-select" required>
+                        <option value="">Select occasion</option>
+                        <option>Birthday</option>
+                        <option>Wedding</option>
+                        <option>Anniversary</option>
+                        <option>Corporate Event</option>
+                        <option>Baby Shower</option>
+                        <option>Other Celebration</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Event Date</label>
+                    <input type="date" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Number of Servings</label>
+                    <input type="number" class="form-input" placeholder="e.g., 50" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Flavor Preferences</label>
+                    <input type="text" class="form-input" placeholder="e.g., Chocolate, Vanilla, Red Velvet">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Design Details</label>
+                    <textarea class="form-textarea" rows="5" placeholder="Describe your dream cake design, colors, theme, decorations..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Upload Inspiration Photos (Optional)</label>
+                    <input type="file" class="form-input" multiple accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Budget Range</label>
+                    <select class="form-select">
+                        <option>$100 - $200</option>
+                        <option>$200 - $400</option>
+                        <option>$400 - $600</option>
+                        <option>$600+</option>
+                        <option>Flexible</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Request Quote</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal Functions
+        let currentModal = null;
+
+        function openModal(type) {
+            currentModal = type === 'order' ? 'orderModal' : 'customModal';
+            document.getElementById(currentModal).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            if (currentModal) {
+                document.getElementById(currentModal).classList.remove('active');
+                document.body.style.overflow = 'auto';
+                currentModal = null;
+            }
+        }
+
+        // Close modal on outside click
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                closeModal();
+            }
+        });
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked FAQ if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Form Submissions
+        document.getElementById('orderForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Order placed! 🥐 We\'ll contact you shortly to confirm. Thank you!');
+            closeModal();
+        });
+
+        document.getElementById('customForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Custom cake request received! 🎂 We\'ll email you a quote within 24 hours.');
+            closeModal();
+        });
+
+        document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Message sent! We\'ll get back to you soon. 💌');
+            e.target.reset();
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.btn-add-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const itemName = this.closest('.menu-item').querySelector('.menu-item-name').textContent;
+                alert(`${itemName} added to cart! 🛒`);
+            });
+        });
+
+        // Category filter (placeholder)
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
